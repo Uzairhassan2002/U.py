@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: aliexpress-pinterest-bot
+    env: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "python bot.py"
+    envVars:
+      - key: ALIEXPRESS_APP_KEY
+        sync: false
+      - key: ALIEXPRESS_APP_SECRET
+        sync: false
+      - key: ALIEXPRESS_TRACKING_ID
+        sync: false
+      - key: PINTEREST_ACCESS_TOKEN
+        sync: false
+      - key: PINTEREST_BOARD_ID
+        sync: false
+      - key: SEARCH_KEYWORDS
+        value: "gadgets"
+      - key: PRODUCTS_PER_RUN
+        value: "5"
+      - key: CHECK_INTERVAL_SECONDS
+        value: "21600"
